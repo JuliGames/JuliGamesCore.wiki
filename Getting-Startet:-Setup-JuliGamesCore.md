@@ -21,12 +21,20 @@ After this, the Master of your Core should run and wait for Paper / Velocity Ser
 You may want to start the Master with suggested Arguments (Look out for this suggestion in the Logger Output of the Master)
 For further information about them, please check the [Hazelcast Documentation](https://docs.hazelcast.com/hazelcast/5.2/configuration/configuring-with-system-properties).
 
-After this step you should enter the credentials to your MySQL Server into the config/database.properties file.
+After this step, you should enter the credentials to your MySQL Server into the config/database.properties file.
 NOTE: These credentials will be public to every Core Instance running in your Hazelcast Network. Don't assume the credentials are safe and secure. Please make sure that only prohibited access is granted to them. The Account used there should have full Acess to the Tables but does not need access to create users or change passwords. In the case that this is required you will be informed about it by the Core Plugins.
 
 **After a change in the Configuration you need to restart the Master or reload the config**
 
 ## Setup PaperCore
+
+First, you need to download the desired version of PaperCore. If your version is a major "Master" version you may find this version right here on GitHub under the releases section. If you need help identifying the right version for you then consider getting in touch with me via my email bentzin@tdrstudios.de or via Discord.
+
+After you downloaded the .jar archive you need to place it like a plugin in your plugin directory. The default directory is located under "/plugins" _(Attention: If you don't know what plugin directory is used by your server then contact your system administrator and tell him to follow the next steps)_
+
+If your network is configured well then your PaperCore should connect automatically to your Master and start operating. If you know how to set up the "[Hazelcast Management Center](https://docs.hazelcast.com/management-center/5.2/getting-started/overview)" you can use it to verify and debug the internal Hazelcast Cluster.
+
+If you encounter any issues with the PaperCore and Master connection please check your network configuration first: [Hazelcast Network Documentation](https://docs.hazelcast.com/hazelcast/5.1/clusters/network-configuration). If you decide that your issue has nothing to do with your network, you can reach out to me via known contact options. It is possible that you encounter a misconfiguration made by me, that can be fixed.
 
 
 
