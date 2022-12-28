@@ -105,7 +105,7 @@ This is the pure Hazelcast Implementation of the API (HazelAPI)
   <artifactId>PaperCore</artifactId>
   <version>1.0</version>
 </dependency>
-``
+```
 This is the Paper Plugin that runs on your Paper Servers
 
 #### VelocityCore
