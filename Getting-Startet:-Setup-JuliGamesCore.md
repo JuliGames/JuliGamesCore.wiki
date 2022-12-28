@@ -36,5 +36,10 @@ If your network is configured well then your PaperCore should connect automatica
 
 If you encounter any issues with the PaperCore and Master connection please check your network configuration first: [Hazelcast Network Documentation](https://docs.hazelcast.com/hazelcast/5.1/clusters/network-configuration). If you decide that your issue has nothing to do with your network, you can reach out to me via known contact options. It is possible that you encounter a misconfiguration made by me, that can be fixed.
 
+## Setup VelocityCore
+
+The Setup of the VelocityCore is very similar to the setup of the PaperCore. First, you need to download the desired version of your VelocityCore, after you identified and downloaded the right version you continue by inserting it into your velocity servers plugins directory. If you need assistance with this please check out the manuals for your velocity version.
+
+If your installation was successful the VelocityCore should be running now. The VelocityCore should connect autonomously to your Master.
 
 
