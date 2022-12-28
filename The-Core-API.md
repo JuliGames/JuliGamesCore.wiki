@@ -30,7 +30,7 @@ _All entries below are for version 1.0 - if you want a different version you jus
 The Pure API can be used over all the complete Core and API. Projects written with this API will run on all platforms.
 
 #### HazelAPI
-´´´xml
+```xml
 <dependency>
   <groupId>net.juligames.core</groupId>
   <artifactId>HazelAPI</artifactId>
@@ -40,13 +40,13 @@ The Pure API can be used over all the complete Core and API. Projects written wi
 The HazelAPI is basically the same as the pure API with the difference that you can Acess internal Hazelcast Distributed Object Features and custom Topics. For further information look at the Page about using the HazelAPI!
 
 #### PaperAPI
-´´´xml
+```xml
 <dependency>
   <groupId>net.juligames.core</groupId>
   <artifactId>PaperAPI</artifactId>
   <version>1.0</version>
 </dependency>
-´´´
+```
 The PaperAPI is dedicated for use on a PaperCore and should only be used on a PaperCore otherwise you will encounter severe issues.
 
 #### VelocityAPI
