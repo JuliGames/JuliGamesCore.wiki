@@ -42,4 +42,8 @@ The Setup of the VelocityCore is very similar to the setup of the PaperCore. Fir
 
 If your installation was successful the VelocityCore should be running now. The VelocityCore should connect autonomously to your Master.
 
+##
+
+**If you followed the steps above correctly your Core Cluster should be active now**
+
 
