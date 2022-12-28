@@ -61,4 +61,32 @@ Important to notice that the PaperMessageRecipeint#new takes a CommandSender. Fo
 
 The Console will always display the Messages in the Default Locale (EN_US)
 
+## MessageAPI with Velocity
+The following section will show you how to use the MessageAPI with Velocity
 
+If you want to send a Message with the MessageAPI you need to provide a MessageRecipeint. In the case of the use of velocity, there are some different options on how to get your MessageRecipient.
+
+Example of how to send a message with key "key" to a Player with the UUID: `7ca58747-8073-4aa3-b6bf-14addc9f776b` using the VelocityPlayerMessageRecipent
+```java
+        Player player = proxyServer.getPlayer("7ca58747-8073-4aa3-b6bf-14addc9f776b").get();
+        VelocityPlayerMessageRecipient velocityPlayerMessageRecipient = new VelocityPlayerMessageRecipient(player);
+        API.get().getMessageApi().sendMessage("key",velocityPlayerMessageRecipient);
+```
+The use of this class is suggested for Players because it can handle the locales of the players.
+
+In general, you could also use the AudienceMessageRecipeint provided by AdventureAPI. This can receive Messages from a wide range of different objects including Players, the Paper Console, Paper Servers, and a lot more. For further information about Audiences check out the [Adventure Documentation](https://docs.adventure.kyori.net/)
+
+Here is an example of sending a Message to a Server called "Lobby-1":
+```java
+        RegisteredServer server = proxyServer.getServer("Lobby-1").get();
+        ServerMessageRecipient serverMessageRecipient = new ServerMessageRecipient(server);
+        API.get().getMessageApi().sendMessage("key",serverMessageRecipient);
+```
+
+Here is the same function but utilizing the AdventureAPI (which is a lot more effort but possible)
+```java
+        RegisteredServer server = proxyServer.getServer("Lobby-1").get();
+        Supplier<String> localeSupplier = () -> API.get().getHazelDataApi().getMasterInformation().get("default_locale");
+        AudienceMessageRecipient audienceMessageRecipient = new AudienceMessageRecipient("Lobby-1", localeSupplier,server);
+        API.get().getMessageApi().sendMessage("key",audienceMessageRecipient);
+```
