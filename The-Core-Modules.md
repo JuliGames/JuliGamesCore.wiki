@@ -1,5 +1,5 @@
 # The API
-In this section, you will learn how to use the API of the Core on Paper / Velocity (and theoretically on the Master).
+In this section, you will learn what API of the Core on Paper / Velocity (and theoretically on the Master) to use and what the different modules are.
 
 ## General preparation
 
