@@ -24,3 +24,7 @@ The replacers are "in order" which means that they start with 0 and go into posi
 If a replacer is not filled, it will be displayed as a pattern to the recipient. 
 
 ## MessageReciepent
+
+The MessageSystem is compatible with multiple platforms which means that you cant send a Message to a Player or CommandSender directly. To send a Message to something you need to use a MessageRecipeint. The Paper and VelocityCore provide inbuild MessageReciepents  to you.
+
+Alternatively, you can use the `getMessage(...)` methods to get a Message as an Object. This gives you the opportunity to extract the MiniMessage as is and use it for different purposes than sending via chat. With this, you can display them in a Book or as a Name of an Item. But be aware that if the Message is once sent (or extracted), the language cant be changed. So if you translate an Item Name and the item is given to another player **the Name will not change**!
