@@ -15,7 +15,12 @@ The Core uses a custom System for the replacers that could be divided into two s
 The System that works with the Tags is controlled exclusively by the Database and is designed for permanent replacements over Messages. This could be colors, hovers, and of cause your prefix. 
 
 The MessageSystem that works with patterns is designed to insert data (like player names or values) within the process of sending a Message.
-A Pattern is build this way:
-```
-{}
-``` 
+A Pattern is built this way:`{n}`
+That means that the following patterns are valid:
+`{0} {1} {3} {20} {305}`
+And the following are not;
+`{-3} {-0} {00} {03} {5,6} {da} {three}`
+The replacers are "in order" which means that they start with 0 and go into positive numbers.
+If a replacer is not filled, it will be displayed as a pattern to the recipient. 
+
+## MessageReciepent
