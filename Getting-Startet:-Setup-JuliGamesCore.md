@@ -13,7 +13,9 @@ First, you need to set up the Master. The Master is a standalone application tha
 
 ## Install & Run Master
 
-1. Place the Master jar archive in a designated folder
+**_Never run a Master within a directory of a Minecraft Server except you really know what you are doing (then you should consider contributing here..). The Master is not a Bukkit Plugin and will not run as a Jar in a Plugin directory, If you don't understand this warning, then consider getting in touch with your server administrator or with me to assist you with your setup._**
+
+1. Place the Master jar archive in a designated (empty) folder
 2. Execute it
 3. Watch out for obvious errors or exceptions. In case you encounter errors within this process, consider opening an Issue here on GitHub
 
