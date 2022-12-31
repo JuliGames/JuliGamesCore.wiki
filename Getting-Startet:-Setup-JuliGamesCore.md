@@ -2,7 +2,7 @@
 
 **First things first: If you should encounter any issues while setting up the core don't mind contacting me via my [email](mailto://bentzin@tdrstudios.de) or creating an issue in this repository.**
 
-Before you start setting up your core you should make sure that you have a database server (I recommend a [MairaDB Server](https://mariadb.org/documentation/) for this) and a machine to run the core on (obviously)
+Before you start setting up your core you should make sure that you have a database server (I recommend a [MariaDB Server](https://mariadb.org/documentation/) for this) and a machine to run the core on (obviously)
 
 # Quick Start
 If you already have a Hazelcast Cluster running in the local network you using, then make sure that it is not named "Core Cluster" otherwise you might encounter some issues with the execution of the JuliGamesCore
