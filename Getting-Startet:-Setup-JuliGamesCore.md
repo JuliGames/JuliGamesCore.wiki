@@ -5,7 +5,7 @@
 Before you start setting up your core you should make sure that you have a database server (I recommend a [MariaDB Server](https://mariadb.org/documentation/) for this) and a machine to run the core on (obviously)
 
 # Quick Start
-If you already have a Hazelcast Cluster running in the local network you using, then make sure that it is not named "Core Cluster" otherwise you might encounter some issues with the execution of the JuliGamesCore
+If you already have a Hazelcast Cluster running in the local network, you are using, then make sure that it is not named "Core Cluster" otherwise you might encounter some issues with the execution of the JuliGamesCore
 
 The following instructions will guide you through the process of installing the JuliGamesCore on your existing Network (Velocity and Paper)
 The Core does not require a Velocity Server or multiple Paper Servers running, but without them, running a Core would not make a lot of sense.
