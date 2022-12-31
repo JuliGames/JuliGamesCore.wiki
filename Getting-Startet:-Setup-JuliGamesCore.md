@@ -9,7 +9,7 @@ If you already have a Hazelcast Cluster running in the local network, you are us
 
 The following instructions will guide you through the process of installing the JuliGamesCore on your existing Network (Velocity and Paper)
 The Core does not require a Velocity Server or multiple Paper Servers running, but without them, running a Core would not make a lot of sense.
-First, you need to set up the Master. The Master is a standalone application that manages your "Core". If this Application is not running all your Paper and Velocity Servers will freeze and eventually crash. So it is mandatory to ensure the flawless execution of the Master.
+First, you need to set up the Master. The Master is a standalone application that manages your "Core". If this Application is not running all, your Paper and Velocity Servers will freeze and eventually crash. So it is mandatory to ensure the flawless execution of the Master.
 
 ## Install & Run Master
 
