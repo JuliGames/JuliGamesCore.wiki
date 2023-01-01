@@ -4,6 +4,8 @@
 
 Before you start setting up your core you should make sure that you have a database server (I recommend a [MariaDB Server](https://mariadb.org/documentation/) for this) and a machine to run the core on (obviously)
 
+Our public Maven Repository is not only able to provide you with the API it can also be used to download all public versions of all APIs and Cores including the Master: https://maven.juligames.net
+
 # Quick Start
 If you already have a Hazelcast Cluster running in the local network, you are using, then make sure that it is not named "Core Cluster" otherwise you might encounter some issues with the execution of the JuliGamesCore
 
