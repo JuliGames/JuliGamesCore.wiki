@@ -7,7 +7,7 @@ API.get()
 ```
 You should not save the API longer than for a method. If the API is not available an ApiException will be thrown!
 
-# Getting Startet PaperAPI
+# Getting Started PaperAPI
 
 Welcome to my Tutorial on how to use the PaperAPI.
 First, you need to import the PaperAPI via Maven:
