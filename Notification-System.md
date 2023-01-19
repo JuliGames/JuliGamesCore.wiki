@@ -2,7 +2,7 @@
 
 The NotificationSystem allows you to send data (serialized to Strings) from one "Core instance" to another. Please keep in mind that a Core Instance is running on every Velocity and Paper server and on the Master. So it is possible to send notifications from each of them to specific or all others.
 
-## Structure of a Notification
+## What is a Notification?
 A Notification is designed to be easily used without a deep dive into Hazelcast. It should be used for the simple transfer of data or distribution of information, updated via "pushes" and not stored to be queried. If you want to distribute data that can be requested and updated by the cores, then please use the HazelDataAPI (example below)
 ```java
 Map<String,String> name_of_your_distributed_map 
@@ -13,7 +13,7 @@ For further information about this, please check out the [Hazelcast Serializatio
 
 So the Notification is used if you need to send stuff like a "push notification". It is only possible to receive a notification when your core is ready to receive them and actively listening for them (this is normally done fully automatically as long as the core is connected and running)
 
-### Structure of one Notifiation:
+## Structure of one Notifiation:
 The Notification consists of four components:
 1. Notification Header: "Name" or "Identifier" for your notification
 2. Notification Message: The Content (String) of your notification
