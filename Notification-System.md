@@ -26,6 +26,7 @@ The Notification consists of four components:
 
 There are exactly four methods that can be used to send a notification. The first distinction you need to make is, if you want to address selected UUIDs (These can be acquired by the ClusterAPI) or if you want to send them to all cores (broadcast).
 In the following I will show two examples to show you hands-on, how to send a notification: 
+
 **Broadcast:**
 ```java
 API.get().getNotificationApi().getNotificationSender().broadcastNotification("your_header", "your_message");
@@ -38,14 +39,43 @@ API.get().getNotificationApi().getNotificationSender().sendNotification("your_he
 
 You could also implement the `SimpleNotification` interface and "reuse" it.
 That could look like this:
+
 **Own SimpleNotification (Broadcast)**
 ```java
 SimpleNotification notification = new MyOwnCustomNotification();
 API.get().getNotificationApi().getNotificationSender().broadcastNotification(notification);
 ```
 or like this:
+
 **Own SimpleNotification:**
 ```java
 SimpleNotification notification = new MyOwnCustomNotification();
 API.get().getNotificationApi().getNotificationSender().sendNotification(notification,uuids);
 ```
+
+## Receive notifications
+The core handles the "receiving" of the notifications fully automatically, the only thing you need to do, is to tell the core that you want to listen to incoming notifications. For this, you need to provide a `NotificationListener`. This can be done by implementing it, creating an anonymous class, or using a Lambda. Here I will show two examples (with Anonymous class and with Lambda) that simply print the message using a pre-defined Logger:
+
+**Anonymous class:* 
+```java
+        API.get().getNotificationApi().registerListener(new NotificationListener() {
+            @Override
+            public void onNotification(Notification notification) {
+                if(notification.header().equals("print_message")) {
+                    logger.info("New notification: " + notification.message());
+                }
+            }
+        });
+```
+
+**Lambda:**
+```java
+        API.get().getNotificationApi().registerListener(notification1 -> {
+            if(notification1.header().equals("print_message"))
+                logger.info("New notification: " + notification1.message());
+        });
+```
+
+In both of these examples, I check if the header matches my desired header "print_message", to avoid printing every notification that comes in.
+
+If you should have any questions, then think about sending me an [email](mailto://bentzin@tdrstudios.de)
