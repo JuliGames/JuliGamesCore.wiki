@@ -96,7 +96,7 @@ Now we should be ready to read data back from the Configuration. The process to 
 
 For example, if you want to read back the String we saved before you use this method:
 ```java
-@MaybePresentOptional<String> keyS = yourConfig.getString("key_s");
+@MaybePresent Optional<String> keyS = yourConfig.getString("key_s");
 ```
 You can also take the risk and allow a `null` return if the key is not set:
 ```java
