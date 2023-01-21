@@ -52,3 +52,34 @@ Now you are ready to create your Configuration out of our defaults:
 
         Configuration defaultConfig = API.get().getConfigurationApi().getOrCreate(defaults);
 ```
+
+# Write data to your Configuration
+
+If you have your Configuration Object, you can write data into it. The Configurations support all primitive Datatypes by default and can use an Interpreter to store and load all other Objects. They also support `Iterables` by default to store a "list" of data at once.
+Here are some examples for "easy-primitive" storing:
+```java
+        //Saving a String
+        yourConfig.setString("key_s","Hello World!");
+
+        //Saving a Double
+        yourConfig.setDouble("key_d", 10.3);
+        
+        //Saving an Integer
+        yourConfig.setInteger("key_i",129);
+```
+If you want to store a custom Object in the Configuration you need to provide an Interpreter. The Task of an Interpreter is to serialize and deserialize the Object. If you want to store the "output" from your `.toString()` method and avoid implementing this, then you can use the `SimpleInterpreter` Interface. This Interface also allows Objects that implement the `CustomInterpretable`. In this case, the `.toInterpretableString()` method is used and not the default `.toString` method!
+For this example, we want to store a `URL` to the Configuration (This interpreter is because of the common usage provided by `BuildInInterpreters`, but for this example, we will rewrite it.
+For the URL we know that `URL#toString` provides a good representation of the URL, so we can use a `SimpleInterpreter<URL>` for this:
+```java
+        Interpreter<URL> urlInterpreter = new SimpleInterpreter<URL>() {
+            @Contract("_ -> new")
+            @Override
+            public @NotNull URL interpret(String input) throws Exception {
+                return new URL(input);
+            }
+        };
+```
+This can be simplified using a lambda to this: 
+```java
+Interpreter<URL> urlInterpreter = (SimpleInterpreter<URL>) URL::new;
+```
