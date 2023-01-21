@@ -114,4 +114,20 @@ Finally, let's take a look at saving and loading collections using the supported
 The general idea of this system is, that you provide a `keySpace` and all the values of the Iterable will be stored like this
 ```properties
 keySpace_0: <firstValue>
-keySpace_0: <firstValue>
+keySpace_1: <secondValue>
+keySpace_2: <thirdValue>
+```
+Please note that the loading of this data is performed using a "starts with" call, so this KeySpace should be exclusive to this data and not used for other purposes. Also, it is not ensured that the order of the elements stays the same... please report any issues you encounter with this System here via GitHub Issues
+
+Saving a Collection:
+```java
+        List<String> integerList = List.of("hallo", "ä", "core", "config", "asduoip");
+        yourConfig.setIterable("keySpace", integerList, BuildInInterpreters.interpreter());
+```
+In this case, I use the "interpreter" from BuildInInterpreters, which allows default Strings to be saved and loaded. And this Interpreter will be used to load the Collection again (a saved Iterable is always loaded as a collection):
+```java
+        Collection<String> collection = yourConfig.getCollection("keySpace", BuildInInterpreters.interpreter());
+        List<String> list = List.copyOf(collection);
+```
+This will also convert the Collection back to a list (if you need)
+
