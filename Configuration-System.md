@@ -83,3 +83,11 @@ This can be simplified using a lambda to this:
 ```java
 Interpreter<URL> urlInterpreter = (SimpleInterpreter<URL>) URL::new;
 ```
+Now we can use this interpreter to store our URL to the configuration:
+```java
+        //Saving our URL
+        URL url = new URL("https://google.com");
+        yourConfig.set("key_u", url, urlInterpreter);
+```
+
+# Read from Configuration
