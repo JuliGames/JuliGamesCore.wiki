@@ -53,7 +53,7 @@ Now you are ready to create your Configuration out of our defaults:
         Configuration defaultConfig = API.get().getConfigurationApi().getOrCreate(defaults);
 ```
 
-# Write data to your Configuration
+## Write data to your Configuration
 
 If you have your Configuration Object, you can write data into it. The Configurations support all primitive Datatypes by default and can use an Interpreter to store and load all other Objects. They also support `Iterables` by default to store a "list" of data at once.
 Here are some examples for "easy-primitive" storing:
@@ -90,4 +90,20 @@ Now we can use this interpreter to store our URL to the configuration:
         yourConfig.set("key_u", url, urlInterpreter);
 ```
 
-# Read from Configuration
+## Read from Configuration
+
+Now we should be ready to read data back from the Configuration. The process to do this should be straight forward so I will only explain basic functionality here.
+
+For example, if you want to read back the String we saved before you use this method:
+```java
+@MaybePresentOptional<String> keyS = yourConfig.getString("key_s");
+```
+You can also take the risk and allow a `null` return if the key is not set:
+```java
+@Nullable Double keyD = yourConfig.getDoubleOrNull("key_d");
+```
+Now let us take a look at loading our "custom" Object back. First, we will need to ensure that we have access to the Interpreter (so the formats are compatible), after this we need to decide if we want to take the risk of a `null` return or not. Here are the Examples for both options:
+```java
+        @MaybePresent Optional<URL> key_u = yourConfig.get("key_u", urlInterpreter);
+        @Nullable URL keyU = yourConfig.getOrNull("key_u", urlInterpreter);
+```
