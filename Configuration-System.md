@@ -107,3 +107,11 @@ Now let us take a look at loading our "custom" Object back. First, we will need 
         @MaybePresent Optional<URL> key_u = yourConfig.get("key_u", urlInterpreter);
         @Nullable URL keyU = yourConfig.getOrNull("key_u", urlInterpreter);
 ```
+
+## Iterables (Collections)
+
+Finally, let's take a look at saving and loading collections using the supported Iterables.
+The general idea of this system is, that you provide a `keySpace` and all the values of the Iterable will be stored like this
+```properties
+keySpace_0: <firstValue>
+keySpace_0: <firstValue>
