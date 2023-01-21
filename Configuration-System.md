@@ -3,12 +3,12 @@
 # How to use Configurations?
 
 ## Location of the files
-The Configurations are stored all in one place and are identified via a unique name. To locate the folder used to store the configurations, open the working directory of your Master. There should be a folder called "config", that by default contains two or one file. Among these files should be one that is called `database.properties`, this is your way to enter your database credentials. All your custom configurations will be saved here. If you copy a configuration in this folder, it will be loaded by the Master and distributed to all cores on the cluster. You can trigger the "loading" of the configs also manually by entering the command `rlconfig` into the Master terminal. In the case you would like to save the configs manually you can use `svconfig` - These commands are of cause also available via the CoreCommand System - so it is possible to trigger these actions from every core connected to the cluster (and also from the web interface for advanced users and developers)
+The Configurations are stored all in one place and are identified via a unique name. To locate the folder used to store the configurations, open the working directory of your Master. There should be a folder called "config", that by default contains two or one file. Among these files should be one that is called `database.properties`, this is your way to enter your database credentials. All your custom configurations will be saved here. If you copy a configuration in this folder, it will be loaded by the Master and distributed to all cores on the cluster. You can trigger the "loading" of the configs also manually by entering the command `rlconfig` into the Master terminal. In the case you would like to save the configs manually you can use `svconfig` - These commands are of course also available via the CoreCommand System - so it is possible to trigger these actions from every core connected to the cluster (and also from the web interface for advanced users and developers)
 
 ## Creating your own Configuration
 
 ### Easy way
-The Configuration System is designed that creates your configurations as soon as you try to load "get" them.
+The Configuration System is designed to create your configurations as soon as you try to load "get" them.
 To create your Configuration I suggest using the following method:
 
 ```java
@@ -38,7 +38,7 @@ After this necessary setup, you can enter your defaults like this:
         defaults.setProperty("Paper", "Brick");
         defaults.setProperty("Hard-fork", "no thanks!");
 ```
-Please remember that it only suggested entering Strings here, you can always enter stuff after the creation of the config and use literally all datatypes you like! But all "String forms" of primitive datatypes are theoretically supported.
+Please remember that it is only suggested to enter Strings here, you can always enter stuff after the creation of the config and use literally all datatypes you like! But all "String forms" of primitive datatypes are theoretically supported.
 
 Now you are ready to create your Configuration out of our defaults:
 ```java
@@ -56,7 +56,7 @@ Now you are ready to create your Configuration out of our defaults:
 ## Write data to your Configuration
 
 If you have your Configuration Object, you can write data into it. The Configurations support all primitive Datatypes by default and can use an Interpreter to store and load all other Objects. They also support `Iterables` by default to store a "list" of data at once.
-Here are some examples for "easy-primitive" storing:
+Here are some examples of "easy-primitive" storing:
 ```java
         //Saving a String
         yourConfig.setString("key_s","Hello World!");
