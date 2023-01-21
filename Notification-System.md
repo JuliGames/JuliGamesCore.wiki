@@ -1,4 +1,4 @@
-# This page will introduce you to the NotificationSystem that is bundled with the core
+# This page will introduce you to the NotificationSystem that is bundled with the Core
 
 The NotificationSystem allows you to send data (serialized to Strings) from one "Core instance" to another. Please keep in mind that a Core Instance is running on every Velocity and Paper server and on the Master. So it is possible to send notifications from each of them to specific or all others.
 
@@ -8,19 +8,19 @@ A Notification is designed to be easily used without a deep dive into Hazelcast.
 Map<String,String> name_of_your_distributed_map 
                   = API.get().getHazelDataApi().getMap("name_of_your_distributed_map");
 ```
-It is also possible to set custom Types for Key and Value, but then you need to make sure that they can be serialized and deserialized by hazelcast.
+It is also possible to set custom Types for Key and Value, but then you need to make sure that they can be serialized and deserialized by Hazelcast.
 For further information about this, please check out the [Hazelcast Serialization Documentation](https://docs.hazelcast.com/hazelcast/5.2/serialization/implementing-java-serializable#hide-nav)
 
 So the Notification is used if you need to send stuff like a "push notification". It is only possible to receive a notification when your core is ready to receive them and actively listening for them (this is normally done fully automatically as long as the core is connected and running)
 
-## Structure of one Notifiation:
+## Structure of one Notification:
 The Notification consists of four components:
 1. Notification Header: "Name" or "Identifier" for your notification
 2. Notification Message: The Content (String) of your notification
 3. The Member who sent it
-4. The time (milis), the notification was sent
+4. The time (milliseconds), the notification was sent
 
-**Important:** 3 and 4 are not accessible via the NotificationAPI and need to be accessed via hazelcasts internal "Message / Topic System" - In normal operation, you will not need this information (and if you do, you can include them in your "message")!!!
+**Important:** 3 and 4 are not accessible via the NotificationAPI and need to be accessed via  Hazelcasts internal "Message / Topic System" - In normal operation, you will not need this information (and if you do, you can include them in your "message")!!!
 
 ## Send a notification
 
