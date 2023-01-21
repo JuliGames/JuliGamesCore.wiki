@@ -7,12 +7,14 @@ The Configurations are stored all in one place and are identified via a unique n
 
 ## Creating your own Configuration
 
+### Easy way
 The Configuration System is designed that creates your configurations as soon as you try to load "get" them.
 To create your Configuration I suggest using the following method:
 
 ```java
 Configuration yourConfig = API.get().getConfigurationApi().getOrCreate("name_of_your_config");
 ```
+### Advanced way
 It is also possible to enter a properties object here to provide "defaults" - this is for advanced users so I will only describe the basics of using this. To use the defaults, it is important to understand, that the behavior of this method changes regarding the existence of the config prior to the execution of this method.
 
 The first thing you need to do is create your Properties and enter the `configuration_name`
@@ -29,5 +31,24 @@ _You can also use the following method to do the same thing as explained above:_
 final Properties defaults = API.get().getConfigurationApi().initializeProperties("name_of_your_config", "my custom header");
 ```
 
+After this necessary setup, you can enter your defaults like this: 
+```java
+        defaults.setProperty("test", "Value");
+        defaults.setProperty("hu", "he");
+        defaults.setProperty("Paper", "Brick");
+        defaults.setProperty("Hard-fork", "no thanks!");
+```
+Please remember that it only suggested entering Strings here, you can always enter stuff after the creation of the config and use literally all datatypes you like! But all "String forms" of primitive datatypes are theoretically supported.
 
-After this necessary setup you
+Now you are ready to create your Configuration out of our defaults:
+```java
+        final Properties defaults = new Properties();
+        defaults.setProperty("configuration_name","name_of_your_config");
+
+        defaults.setProperty("test", "Value");
+        defaults.setProperty("hu", "he");
+        defaults.setProperty("Paper", "Brick");
+        defaults.setProperty("Hard-fork", "no thanks!");
+
+        Configuration defaultConfig = API.get().getConfigurationApi().getOrCreate(defaults);
+```
