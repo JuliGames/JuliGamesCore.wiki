@@ -13,14 +13,14 @@ For further information about this, please check out the [Hazelcast Serializatio
 
 So the Notification is used if you need to send stuff like a "push notification". It is only possible to receive a notification when your core is ready to receive them and actively listening for them (this is normally done fully automatically as long as the core is connected and running)
 
-## Structure of one Notification:
+## Structure of a Notification:
 The Notification consists of four components:
 1. Notification Header: "Name" or "Identifier" for your notification
 2. Notification Message: The Content (String) of your notification
 3. The Member who sent it
 4. The time (milliseconds), the notification was sent
 
-**Important:** 3 and 4 are not accessible via the NotificationAPI and need to be accessed via  Hazelcasts internal "Message / Topic System" - In normal operation, you will not need this information (and if you do, you can include them in your "message")!!!
+**Important:** 3 and 4 are not accessible via the NotificationAPI and need to be accessed via  Hazelcast´s internal "Message / Topic System" - In normal operation, you will not need this information (and if you do, you can include them in your "message")!!!
 
 ## Send a notification
 
@@ -56,7 +56,7 @@ API.get().getNotificationApi().getNotificationSender().sendNotification(notifica
 ## Receive notifications
 The core handles the "receiving" of the notifications fully automatically, the only thing you need to do, is to tell the core that you want to listen to incoming notifications. For this, you need to provide a `NotificationListener`. This can be done by implementing it, creating an anonymous class, or using a Lambda. Here I will show two examples (with Anonymous class and with Lambda) that simply print the message using a pre-defined Logger:
 
-**Anonymous class:* 
+**Anonymous class:** 
 ```java
         API.get().getNotificationApi().registerListener(new NotificationListener() {
             @Override
