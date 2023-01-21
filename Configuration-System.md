@@ -68,7 +68,7 @@ Here are some examples of "easy-primitive" storing:
         yourConfig.setInteger("key_i",129);
 ```
 If you want to store a custom Object in the Configuration you need to provide an Interpreter. The Task of an Interpreter is to serialize and deserialize the Object. If you want to store the "output" from your `.toString()` method and avoid implementing the serialization, then you can use the `SimpleInterpreter` Interface. This Interface also allows Objects that implement the `CustomInterpretable`. In this case, the `.toInterpretableString()` method is used and not the default `.toString` method!
-For this example, we want to store a `URL` to the Configuration (This interpreter is because of the common usage provided by `BuildInInterpreters`, but for this example, we will rewrite it.
+For this example, we want to store a `URL` to the Configuration (This interpreter is, because of the common usage provided by `BuildInInterpreters`, but for this example, we will rewrite it.
 For the URL we know that `URL#toString` provides a good representation of the URL, so we can use a `SimpleInterpreter<URL>` for this:
 ```java
         Interpreter<URL> urlInterpreter = new SimpleInterpreter<URL>() {
@@ -79,7 +79,7 @@ For the URL we know that `URL#toString` provides a good representation of the UR
             }
         };
 ```
-This can be simplified using a lambda to this: 
+This can be simplified using a lambda like this: 
 ```java
 Interpreter<URL> urlInterpreter = (SimpleInterpreter<URL>) URL::new;
 ```
