@@ -91,7 +91,7 @@ Here is the same function but utilizing the AdventureAPI (which is a lot more ef
         API.get().getMessageApi().sendMessage("key",audienceMessageRecipient);
 ```
 
-## Using JDBI with the JuliGamesCore
+# Using JDBI with the JuliGamesCore
 
 The JuliGamesCore will provide a fully functional [JDBI Instance](https://jdbi.org/) to you via the API. This Instance is accessible from all Core Instances. You are free to use the inbuild "Beans and DAOs".
 
