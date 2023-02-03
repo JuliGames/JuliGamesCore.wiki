@@ -96,3 +96,24 @@ Here is the same function but utilizing the AdventureAPI (which is a lot more ef
 The JuliGamesCore will provide a fully functional [JDBI Instance](https://jdbi.org/) to you via the API. This Instance is accessible from all Core Instances. You are free to use the inbuild "Beans and DAOs".
 
 If you want to use the endless possibilities provided by JDBI through the Core, then consider reading carefully through the [JDBI Documentation](https://jdbi.org/#_api_overview)! If you encounter issues with JDBI´s API, you will not receive support here via the JuliGamesCore (except it is related to the connection to the database)
+
+You obtain your JuliGamesCore JDBI Instance as follows:
+```java
+JDBI jdbi = API.get().getSQLManager().getJDBI();
+```
+You can also create a simple Handle for your first tests with JDBI as follows:
+```java
+        try (Handle sql = API.get().getSQLManager().openHandle()) {
+            Query query = sql.createQuery("SELECT name FROM players");
+            ResultIterable<Map<String, Object>> maps = query.mapToMap(); //each row = one map
+            List<String> names = query.mapTo(String.class).list();
+        }
+```
+Or even use the lambda method for this and extract the result:
+```java
+        List<String> selectNameFromPlayers = API.get().getSQLManager().useHandle(handle -> {
+            Query query = handle.createQuery("SELECT name FROM players");
+            ResultIterable<Map<String, Object>> maps = query.mapToMap(); //each row = one map
+            return query.mapTo(String.class).list();
+        });
+```
