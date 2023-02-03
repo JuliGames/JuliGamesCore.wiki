@@ -23,3 +23,4 @@ The Core offers access to a [hazelcast cluster](https://hazelcast.com/), MySQL, 
 * Storing and loading from central configurations
 * Access a database via [JDBI](https://jdbi.org/)
 * + Easy way to add your own features to the network
+* Caching via [Caffeine](https://github.com/ben-manes/caffeine)
