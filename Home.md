@@ -2,6 +2,8 @@
 
 ## Intoduction
 
+**WARNING: IN THIS WIKI THERE ARE MAVEN REPOSITORIES PROVIDED, THE GIVEN VERSION MIGHT BE OLD. IF YOU ARE SETTING UP A NEW JULIGAMESCORE SYSTEM, THEN PLEASE USE THE LATEST VERSION AND UPDATE IF A NEW ONE IS RELEASED. DONT TRUST ON THE VERSIONS ADVERTISED HERE**
+
 The JuliGamesCore is the software used for communication, standardization, and coordination on the [Juligames Network](https://juligames.net).
 The Core offers access to a [hazelcast cluster](https://hazelcast.com/), MySQL, and centralized configuration files. The System is very easy to set up and does not require a massive load of companion software to run. The only thing to set up prior to this is a [MariaDB Server](https://mariadb.org/documentation/#getting-started).
 
