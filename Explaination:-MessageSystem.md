@@ -93,8 +93,10 @@ Let's take a look at what it could look like to send the message registered abov
 MessageRecipient messageRecipient = new DummyMessageRecipient();
 API.get().getMessageApi().sendMessage("here.goes.your.message.key", messageRecipient, new String[]{"DSeeLP","Spawn"});
 ```
-(for this example I used a [DummyMessageRecipeint](https://github.com/JuliGames/JuliGamesCore/blob/main/Core/src/main/java/net/juligames/core/DummyMessageRecipient.java), you would need to use a propper recipient here)
+(for this example I used a [DummyMessageRecipeint](https://github.com/JuliGames/JuliGamesCore/blob/main/Core/src/main/java/net/juligames/core/DummyMessageRecipient.java), you would need to use a proper recipient here)
 
+### Untrusted Replacements
 
-
+As you might have guessed, if there is a "trusted replacement" there needs to be an untrusted too. **This Replacement is what I suggest you to use in all cases where possible, to ensure maximum stability and integrity of your messages!** The difference between the untrusted and the trusted replacement is very easy to understand: "The untrusted replacement does **not allow** miniMessage tags". This means that all tags like `<green>` will be visible as "Text" in the final message. This denies users from entering tags into messages or stuff like this. 
+The only difference you need to make while using this replacement is that you need to alter your pattern a bit. The Pattern for an untrusted replacement uses `{ & }` instead of `[ & ]`. All of the sending processes is exactly the same as the process for the trusted Replacement
 
