@@ -73,7 +73,28 @@ This type of replacement is meant for "global" use over the entire network (or p
         });
 ```
 (This example is taken out of the [TeamChat Plugin](https://github.com/JuliGames/TeamChat) for the Core)
-If you want to use this replacement, you should be highly familiar with MiniMessage and the MessageSystem in general. If you want to get familiar with this type of replacement, you may want to take a look in the [JDBITagAdapter](https://github.com/JuliGames/JuliGamesCore/blob/main/AdventureCore/src/main/java/net/juligames/core/adventure/JDBITagAdapter.java)
+
+If you want to use this replacement, you should be highly familiar with MiniMessage and the MessageSystem in general. If you want to get familiar with this type of replacement, you may want to take a look at the [JDBITagAdapter](https://github.com/JuliGames/JuliGamesCore/blob/main/AdventureCore/src/main/java/net/juligames/core/adventure/JDBITagAdapter.java)
+
+### Trusted Replacements
+
+Trusted Replacements are way easier to use and are one of two ways to insert data, text, or values into your message specifically for every message you send. That means, that you can influence for every sending process of a message what is inserted into the "placeholders". The Trusted here means, that in this replacer you can use Tags from MiniMessage (like colors or hovers), but this should be used with caution because they should always be compatible and never depend directly on the format or decoration of the default message. You should never use this type of replacer if you enter user-generated content here (like messages), because this input can "bleed" into other parts of your message!!
+
+**How to create a "Trusted Replacement?**
+To enable the insertion of content into your message, you need to specify in your default message, that you want reserved space for your replacement. In this case you can do this by adding a "pattern", this is a simple chain of characters, that is recognized by the messageSystem. The pattern for the trusted message looks like this: `[0],[1]...[n]`. What this means is, that a pattern needs to be a number with a `[` in front and a `]` behind it. These numbers work like indexes and go from `0 - 2147483647`.
+So a registering process of a message with two trusted replaces could look like this:
+```java
+            MessageApi messageApi = API.get().getMessageApi();
+            messageApi.registerMessage("here.goes.your.message.key","<blue>[0]<blue><green> was teleported to <blue>[1]</blue>!");
+```
+If you want to send your message now, you need to enter what should fill this placeholder, by providing an Array of them via the MessageAPI. It is important, that for example your replacer `[0]` needs to be filled by the first entry in the array and for example your `[7]` by the eight entry in your array!
+Let's take a look at what it could look like to send the message registered above:
+```java
+MessageRecipient messageRecipient = new DummyMessageRecipient();
+API.get().getMessageApi().sendMessage("here.goes.your.message.key", messageRecipient, new String[]{"DSeeLP","Spawn"});
+```
+(for this example I used a [DummyMessageRecipeint](https://github.com/JuliGames/JuliGamesCore/blob/main/Core/src/main/java/net/juligames/core/DummyMessageRecipient.java), you would need to use a propper recipient here)
+
 
 
 
