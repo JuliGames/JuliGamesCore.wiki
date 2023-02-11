@@ -58,10 +58,11 @@ So now we are ready to register or message into the message system.
         messageApi.registerMessage("here.goes.your.second.key","<blue>You should always register your default <bold>message</bold> in english language!");
     }
 ```
-You can also use three types of "replacements and replacers" within your messages. Lets take a look at them:
+You can also use three types of "replacements and replacers" within your messages. Let's take a look at them:
+_(of course you can use all three of them at the same time in the same message)_
 
 ### DBReplacements
-This type of replacement is meant for "global" use over the entire network (or parts of it), they are managed by the database. If you want to use a replacement like this by default in your plugin, you should always make sure the appropriate entry exists in the database! Because of the centralized nature of these replacements, there is currently no 100% implemented API method for adding/registering a replacer for the DB, but you can use the JDBI API to add your own replacement:
+This type of replacement is meant for "global" use over the entire network (or parts of it), the database manages them centralized and accessible to every core at all time. If you want to use a replacement like this by default in your plugin, you should always make sure the appropriate entry exists in the database! Because of the centralized nature of these replacements, there is currently no 100% implemented API method for adding/registering a replacer for the DB, but you can use the JDBI API to add your own replacement:
 ```java
         ReplacementBean bean = new ReplacementBean();
         bean.setTag("teamchat_prefix");
