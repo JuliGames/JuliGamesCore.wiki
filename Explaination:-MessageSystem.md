@@ -47,6 +47,7 @@ The first thing (and most important) question to ask is: "How to access the Mess
 MessageApi messageApi = API.get().getMessageApi();
 ```
 > I suggest always "getting" the MessageAPI from scratch and not storing it. This ensures the availability of the API and protects you from corrupted data or unwanted nulls or exceptions. 
+
 Before you are able to send Messages (or text in general) to the Player (or similar) you need to make sure your message is present within the MessageSystem in the "default_locale". I would never trust other plugins using the core with the process of registering the messages. You need to keep in mind, that you can register your Messages always as a precaution because the `registerMessage` method will never override exiting data! So in the case that you depend on a message that is registered by a third-party plugin, you can register the message in your plugin anyways without bad consequences.
 I suggest always registering all messages used by your plugin within the enable process of it, I would dedicate a simple method to it.
 So now we are ready to register or message into the message system.
