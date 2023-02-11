@@ -58,5 +58,22 @@ So now we are ready to register or message into the message system.
         messageApi.registerMessage("here.goes.your.second.key","<blue>You should always register your default <bold>message</bold> in english language!");
     }
 ```
+You can also use three types of "replacements and replacers" within your messages. Lets take a look at them:
+
+### DBReplacements
+This type of replacement is meant for "global" use over the entire network (or parts of it), they are managed by the database. If you want to use a replacement like this by default in your plugin, you should always make sure the appropriate entry exists in the database! Because of the centralized nature of these replacements, there is currently no 100% implemented API method for adding/registering a replacer for the DB, but you can use the JDBI API to add your own replacement:
+```java
+        ReplacementBean bean = new ReplacementBean();
+        bean.setTag("teamchat_prefix");
+        bean.setValue("<gray>[<green>TeamChat</green>]: ");
+        bean.setReplacementType("TEXT_CLOSING");
+        API.get().getSQLManager().getJdbi().withExtension(ReplacementDAO.class,extension -> {
+            extension.insert(bean);
+            return null;
+        });
+```
+(This example is taken out of the [TeamChat Plugin](https://github.com/JuliGames/TeamChat) for the Core)
+If you want to use this replacement, you should be highly familiar with MiniMessage and the MessageSystem in general. If you want to get familiar with this type of replacement, you may want to take a look in the [JDBITagAdapter](https://github.com/JuliGames/JuliGamesCore/blob/main/AdventureCore/src/main/java/net/juligames/core/adventure/JDBITagAdapter.java)
+
 
 
