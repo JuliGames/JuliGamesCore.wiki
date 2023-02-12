@@ -32,9 +32,14 @@ Alternatively, you can use the `getMessage(...)` methods to get a Message as an 
 ## Convert a MiniMessage to a Component using AdventureAPI
 The AdventureAPI is a Module provided by the core to handle MiniMessage conversion to Components. Please make sure that your Core is capable of AdventureAPI (which means the Core executes and maintains the AdventureCore).
 
-The following example will show you a conversion of a message with the key "lobby.messages.welcome.1" to a Component:
+The following example will show you a conversion of a message with the key "lobby.messages.welcome.1" and the locale "E_US" to a Component:
 ```java
         Message message = API.get().getMessageApi().getMessage("lobby.welcome.1", "EN_US");
+        Component component = AdventureAPI.get().getAdventureTagManager().resolve(message);
+```
+This method behaves in a way, that if there is no message for your key and locale, a fallback message will be returned. In the case, you want to use automatic fallback to the best locale available for your searched locale, use the following code (with 1.3 or newer). If you are not aware of the behavior and internal structure of the MessageAPI, is suggest using the "Smart" Option to convert a message to a component!
+```java
+        Message message = API.get().getMessageApi().getMessageSmart("lobby.welcome.1", "DE_DE");
         Component component = AdventureAPI.get().getAdventureTagManager().resolve(message);
 ```
 This component can be used now.
