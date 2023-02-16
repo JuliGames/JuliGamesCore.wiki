@@ -10,7 +10,7 @@ If you want to write an Addon (Plugin) accessible overall the complete Core then
 
 ## The APIs
 In the following, I want to show you the differences between the APIs and when to use which API. All of the APIs are accessible (currently) via the [Public JuliGames Maven Repository](https://maven.juligames.net/#/).
-_All entries below are for version 1.0 - if you want a different version you just need to change the <version> tag_
+_All entries below are for version 1.3 - if you want a different version you just need to change the <version> tag_
 ```xml
 <repository>
   <id>juligames-juligames</id>
@@ -26,7 +26,7 @@ _All entries below are for version 1.0 - if you want a different version you jus
 <dependency>
   <groupId>net.juligames.core</groupId>
   <artifactId>API</artifactId>
-  <version>1.0</version>
+  <version>1.3</version>
 </dependency>
 ```
 The Pure API can be used over all the complete Core and API. Projects written with this API will run on all platforms.
@@ -36,7 +36,7 @@ The Pure API can be used over all the complete Core and API. Projects written wi
 <dependency>
   <groupId>net.juligames.core</groupId>
   <artifactId>HazelAPI</artifactId>
-  <version>1.0</version>
+  <version>1.3</version>
 </dependency>
 ```
 The HazelAPI is basically the same as the pure API with the difference that you can Acess internal Hazelcast Distributed Object Features and custom Topics. For further information look at the Page about using the HazelAPI!
@@ -46,7 +46,7 @@ The HazelAPI is basically the same as the pure API with the difference that you 
 <dependency>
   <groupId>net.juligames.core</groupId>
   <artifactId>PaperAPI</artifactId>
-  <version>1.0</version>
+  <version>1.3</version>
 </dependency>
 ```
 The PaperAPI is dedicated for use on a PaperCore and should only be used on a PaperCore otherwise you will encounter severe issues.
@@ -56,7 +56,7 @@ The PaperAPI is dedicated for use on a PaperCore and should only be used on a Pa
 <dependency>
   <groupId>net.juligames.core</groupId>
   <artifactId>VelocityAPI</artifactId>
-  <version>1.0</version>
+  <version>1.3</version>
 </dependency>
 ```
 The VelocityAPI is dedicated for use on VelocityCore and should only be used on a VelocityCore otherwise you will encounter severe issues.
@@ -68,7 +68,7 @@ The VelocityAPI is dedicated for use on VelocityCore and should only be used on 
 <dependency>
   <groupId>net.juligames.core</groupId>
   <artifactId>AdventureAPI</artifactId>
-  <version>1.0</version>
+  <version>1.3</version>
 </dependency>
 ```
 The AdventureAPI is used to manually work with MiniMessages and Adventure Components.
@@ -79,7 +79,7 @@ The AdventureAPI is only compatible with Paper / Velocity (at least automaticall
 <dependency>
   <groupId>net.juligames.core</groupId>
   <artifactId>MiniGameAPI</artifactId>
-  <version>1.0</version>
+  <version>1.3</version>
 </dependency>
 ```
 This API is special because it does not depend on a "MiniGameCore". This can be used to build your custom MiniGames on a PaperCore with [TimoCloud](https://timo.cloud) - [TimoCloud on GitHub](https://github.com/TimoCloud/TimoCloud)
@@ -93,7 +93,7 @@ It is possible to not import the APIs but the Cores. If you do that you import t
 <dependency>
   <groupId>net.juligames.core</groupId>
   <artifactId>Core</artifactId>
-  <version>1.0</version>
+  <version>1.3</version>
 </dependency>
 ```
 This is the pure Hazelcast Implementation of the API (HazelAPI)
@@ -103,7 +103,7 @@ This is the pure Hazelcast Implementation of the API (HazelAPI)
 <dependency>
   <groupId>net.juligames.core</groupId>
   <artifactId>PaperCore</artifactId>
-  <version>1.0</version>
+  <version>1.3</version>
 </dependency>
 ```
 This is the Paper Plugin that runs on your Paper Servers
@@ -113,7 +113,7 @@ This is the Paper Plugin that runs on your Paper Servers
 <dependency>
   <groupId>net.juligames.core</groupId>
   <artifactId>VelocityCore</artifactId>
-  <version>1.0</version>
+  <version>1.3</version>
 </dependency>
 ```
 This is the Velocity Plugin that runs on your Velocity Servers
@@ -123,7 +123,7 @@ This is the Velocity Plugin that runs on your Velocity Servers
 <dependency>
   <groupId>net.juligames.core</groupId>
   <artifactId>AdventureCore</artifactId>
-  <version>1.0</version>
+  <version>1.3</version>
 </dependency>
 ```
 This is the implementation of the AdventureAPI. This is used by the PaperCore and the VelocityCore
