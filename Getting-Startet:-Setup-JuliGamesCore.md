@@ -26,6 +26,7 @@ You may want to start the Master with suggested Arguments (Look out for this sug
 For further information about them, please check the [Hazelcast Documentation](https://docs.hazelcast.com/hazelcast/5.2/configuration/configuring-with-system-properties).
 
 After this step, you should enter the credentials to your MySQL Server into the config/database.properties file. (It may be possible that this file is not created automatically - I am investigating this issue currently - in this case you can download a sample file here: [Example File](https://gist.github.com/TureBentzin/5e168484aeb813892ec195b58e8e4020))
+
 NOTE: These credentials will be public to every Core Instance running in your Hazelcast Network. Don't assume the credentials are safe and secure. Please make sure that only prohibited access is granted to them. The Account used there should have full Acess to the Tables but does not need access to create users or change passwords. In the case that this is required you will be informed about it by the Core Plugins.
 
 **After a change in the Configuration you need to restart the Master or reload the config**
