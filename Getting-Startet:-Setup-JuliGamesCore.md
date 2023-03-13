@@ -6,7 +6,9 @@ Before you start setting up your core you should make sure that you have a datab
 
 Our public Maven Repository is not only able to provide you with the API it can also be used to download all public versions of all APIs and Cores including the Master: https://maven.juligames.net [[Core Download]](https://maven.juligames.net/#/juligames/net/juligames/core)
 
-If you want to download release version for the PaperCore or the VelocityCore (the plugins that run on Paper / Velocity servers), i suggest using Hangar: [Hangar - Core](https://hangar.papermc.io/TureBentzin/Core). You should know that versions maintained on Hangar are a bit behind the newest version. If you need a development build, you need to think about compiling it manually.
+If you want to download release version for the PaperCore or the VelocityCore (the plugins that run on Paper / Velocity servers), i suggest using Hangar: [Hangar - Core](https://hangar.papermc.io/TureBentzin/Core). You should know that versions maintained on Hangar are a bit behind the newest version. If you need a development build, you need to think about compiling it manually. If you are using Hangar to download your PaperCore / VelocityCore, you still need to download your Master from the Maven repository! (Currently Hangar does not allow a custom upload for the Master)
+
+> If you are using the maven repository to download your PaperCore / VelocityCore or your Master, you need to click the “Core Download” Link above and then navigate to the folder for the PaperCore / VelocityCore or your Master. After this you need to select your version (i always recommend the highest “non SNAPSHOT” version). Now you need to find the .jar archive (not the one with sources). If you are downloading a SNAPSHOT, you need to scroll down to the .jar with the highest number right before the “.jar”.
 
 # Quick Start
 If you already have a Hazelcast Cluster running in the local network, you are using, then make sure that it is not named "Core Cluster" otherwise you might encounter some issues with the execution of the JuliGamesCore
