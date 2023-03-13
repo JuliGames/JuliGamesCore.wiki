@@ -55,4 +55,3 @@ If your installation was successful the VelocityCore should be running now. The 
 
 **If you followed the steps above correctly your Core Cluster should be active now**
 
-
