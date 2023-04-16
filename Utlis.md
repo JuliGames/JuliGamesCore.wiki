@@ -137,3 +137,29 @@ Example:
         }
 ```
 This Example shows a way to use this API
+
+
+### APIUtils : static
+_net.juligames.core.api.misc.APIUtils_
+This is the primary utils class for the API. Currently, with 1.6 it contains mostly stuff about executing runnables and allowing exceptions.
+ 
+### DurationFormatUtils : static
+_net.juligames.core.api.misc.DurationFormatUtils_
+
+This class allows you to format `Durations` to different formats including one localized text format that uses words to describe the duration.
+This utility also supports custom formatting and a Token based representation of durations. 
+
+Example:
+```java
+final Duration duration = Duration.ofDays(2); //demo
+        String hms = DurationFormatUtils.formatDurationHMS(duration.toMillis());
+        String iso = DurationFormatUtils.formatDurationISO(duration.toMillis());
+        String words = DurationFormatUtils.formatDurationWords(duration.toMillis(), false, true);
+
+        Map<String, String> localisation =
+                DurationFormatUtils.getLocalisationFromMessageSystem(Locale.forLanguageTag("DE_DE"), AdventureAPI.get().getAdventureTagManager());
+
+        String de_de = DurationFormatUtils.formatDurationWords(duration.toMillis(), false, false, AdventureAPI.get().getAdventureTagManager(), Locale.forLanguageTag("DE_DE"));
+
+```
+
