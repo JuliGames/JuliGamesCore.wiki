@@ -71,3 +71,17 @@ _net.juligames.core.adventure.api.prompt.SpacePrompt_
 
 ### VoidPrompt : prompt
 _net.juligames.core.adventure.api.prompt.VoidPrompt_
+
+### LegacyMessageDealer : non-static
+_net.juligames.core.adventure.api.LegacyMessageDealer_
+
+The LegacyMessageDealer is a utility implementation of `CustomMessageDealer`. This implementation allows you to convert legacy messages to miniMessages using Adventure. You might need to give a `CustomMessageDealer` as a parameter in different methods. This can be used for example to introduce legacy messages into the message system. We know that only valid MiniMessages with or without replacements are allowed in the message system database, so we need to convert the legacy message to an accepted format. 
+
+Example:
+```java
+        API.get().getMessageApi().registerThirdPartyMessage(
+                "legacyplugin.message1",
+                "&1 This is a legacy message",
+                new LegacyMessageDealer(LegacyMessageType.AMPERSAND));
+```
+Here we also use the LegacyMessageType (_net.juligames.core.api.message.LegacyMessageType_)!
