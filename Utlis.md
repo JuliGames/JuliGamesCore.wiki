@@ -250,3 +250,25 @@ Printing cached exceptions:
         }
     }
 ```
+
+## Core
+
+(The core has more Utilities, but most of them are very dependent on their only usage and so they are not suitable to be listed here)
+
+### ConsumingLogger : non-static
+_net.juligames.core.util.ConsumingLogger_
+
+This logger logs the individual records not to a printer or a storage unit, it just puts them into a `BiConsumer`, that allows you to handle log output functional.
+I'm still thinking about moving this file to: de.bentzin.tools.logging within the DevTools project
+
+## MiniGameAPI
+
+### ShuffleUtil : static
+_net.juligames.core.util.ShuffleUtil_
+
+The ShuffleUtil allows you to shuffle Collections into a random order. This util is specifically developed to be used with Streams.
+
+Example:
+```java
+List<String> shuffled = List.of("a", "b", "c", "d", "e").stream().collect(ShuffleUtil.toShuffledList());
+```
