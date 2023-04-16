@@ -179,3 +179,74 @@ Example:
 ```java
 Stream<Map.Entry<String, String>> entryStream = fileURLMap.entrySet().stream().map(fileURLEntry -> EntryInterpretationUtil.reverseEntry(fileURLEntry, BuildInInterpreters.fileInterpreter(), BuildInInterpreters.urlInterpreter()));
 ```
+
+### GenericHashtableToStringHashtableMapper : non-static
+_net.juligames.core.api.misc.GenericHashtableToStringHashtableMapper_
+
+This Mapper can be used inside and outside of Streams to work with Hashtables. It acts similarly to the EntryInterpretation we discussed above, but this one is only one-way and was developed before the EntryInterpretationUtil was introduced so there is only limited usage for it now.
+Because of this I will not include an example for this here, it is very similar to what we have done in the example with the Stream above.
+
+### LoggerMessageRecipient : non-static
+_net.juligames.core.api.misc.LoggerMessageRecipient_
+
+This class is a bit unconventional and does not fit 100% into this page, but I think it is important to include it somewhere. This class is an implementation of the MessageReciepent used to send messages from the message system. So this class can be used to send messages to a Logger instead of a player. This can be useful for debugging, troubleshooting, or error handling. It should not be used to send messages to the console on platforms that support adventure or have a native address for such messages already implemented. The record wants you to provide a MiniMessageSerializer because not all Core Platforms support adventure. If you set this parameter to `null` the messages sent to this `LoggerMessageRecipient` will not be parsed. Replacements stored within the Message itself will be replaced and will work, but all formatting we be displayed as "miniMessage"
+
+### ObjectHashtableToStringHashtableMapper : non-static
+_net.juligames.core.api.misc.ObjectHashtableToStringHashtableMapper_
+
+This is also similar to the `GenericHashtableToStringHashtableMapper`, but it does not use Interpreters to convert to a String. This function just uses `Object#toString` to convert. That makes it usable in a reference style.
+You should only use this utility if you really know what you are doing and you know what data is flowing through it.
+
+This is the implementation of the #apply method that is used:
+```java
+    @Override
+    public Hashtable<String, String> apply(@NotNull Hashtable<Object, Object> objectObjectHashtable) {
+        final Hashtable<String, String> stringStringHashtable = new Hashtable<>();
+        objectObjectHashtable.forEach((key, value) -> stringStringHashtable.put(key.toString(), value.toString()));
+        return stringStringHashtable;
+    }
+```
+
+### ThrowableDebug : static
+_net.juligames.core.api.misc.ThrowableDebug_
+
+This class is widely used over the core and its associated projects. With the ThrowableDebug it becomes possible to swallow expected exceptions and only print them to the log if the logger has to debug enabled. This relieves you from deciding to swallow an exception fully or printing it and possibly raising the suspicion that the error is a serious problem.
+
+Here are examples of how to utilize this class:
+
+Printing a warning and displaying the stack trace only if debug is requested (real code form core)
+```java
+    @Override
+    @Nullable
+    public <T, R> R withExtension(Class<T> dao, ExtensionCallback<R, T, Exception> extensionCallback) {
+        try {
+            return jdbi.withExtension(dao, extensionCallback);
+        } catch (Exception e) {
+            getLogger().warning("failed to execute extension: " + e.getMessage());
+            ThrowableDebug.debug(e);
+            return null;
+        }
+    }
+```
+
+Printing cached exceptions:
+```java
+    /**
+     * This will send the permissible the lacking permission message "paper.permission.lacking"
+     */
+    default void sendLackingPermissionMessageIfPossible() {
+        if (!wasSuccessful()) {
+            recipientFromPermissible(permissible()).ifPresent(messageRecipient ->
+                    API.get().getMessageApi().sendMessage(ERROR_KEY, messageRecipient));
+            API.get().getAPILogger().error("failed to check permission \"" + permissionName() + "\" for " + permissible() + " : " + exceptions());
+            for (Exception exception : exceptions()) {
+                ThrowableDebug.debug(exception);
+            }
+        }
+
+        if (!getResult()) {
+            recipientFromPermissible(permissible()).ifPresent(messageRecipient ->
+                    API.get().getMessageApi().sendMessage(LACKING_KEY, messageRecipient, new String[]{permissionName()}));
+        }
+    }
+```
