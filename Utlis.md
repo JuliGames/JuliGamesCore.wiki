@@ -44,3 +44,30 @@ Example:
         audience.sendPlayerListHeaderAndFooter(messageRepresentation, Component.empty());
 ```
 As we see it is much easier to do so, but it is not as dynamic and versatile as the first option. If possible I would suggest using this static approach. We also need to keep in mind that this `MessageRepresentation` should not be used for just sending messages.
+
+### BackedPrompt : prompt
+_net.juligames.core.adventure.api.prompt.BackedPrompt_
+
+### ConfigurationPrompt : prompt
+_net.juligames.core.adventure.api.prompt.ConfigurationPrompt_
+
+### DictionaryBackedPrompt : prompt
+_net.juligames.core.adventure.api.prompt.DictionaryBackedPrompt_ 
+
+### IndexBackedPrompt : prompt
+_net.juligames.core.adventure.api.prompt.IndexBackedPrompt_
+
+### MapBackedPrompt : prompt
+_net.juligames.core.adventure.api.prompt.MapBackedPrompt_
+
+### MiniMessagePrompt : prompt
+_net.juligames.core.adventure.api.prompt.MiniMessagePrompt_
+
+### NamedTextColorPrompt : prompt
+_net.juligames.core.adventure.api.prompt.NamedTextColorPrompt_
+
+### SpacePrompt : prompt
+_net.juligames.core.adventure.api.prompt.SpacePrompt_
+
+### VoidPrompt : prompt
+_net.juligames.core.adventure.api.prompt.VoidPrompt_
