@@ -5,6 +5,8 @@ I will split this into two different sections:
 - non-static utils
 The static utils are just classes with public static methods that can help you out with developing using the Core and the non-static ones are classes that are not accessible through `API.get()` or `Core.getInstance()`.
 
+**Note: I will add "prompts" to this list. This are classes that can be used together with ConversationLIB, but I will not include normal Interpreters here!**
+
 I will use the natural order of the modules in the project to sort the different entries here
 
 ## AdventureAPI
@@ -85,3 +87,53 @@ Example:
                 new LegacyMessageDealer(LegacyMessageType.AMPERSAND));
 ```
 Here we also use the LegacyMessageType (_net.juligames.core.api.message.LegacyMessageType_)!
+
+## API
+
+### TODOException : non-static
+_net.juligames.core.api.err.dev.TODOException_
+
+The TODOException can be used in methods that are still in development but the current version should be compiled. I always recommend using this Exception together with the `@TODO` Annotation. The Exception will display the following text: "not implemented yet"!
+
+Example:
+```java
+    /**
+     * @return if the core is connected and ready for operation
+     */
+    @TODO(doNotcall = true)
+    public boolean isAlive() {
+        throw new TODOException();
+    }
+```
+This code is part of the Core since the Michael versions because i still haven't figured out a 100% save way to identify if the connection of the Core is alive or not...
+
+### APIException : non-static
+_net.juligames.core.api.err.APIException_
+
+This exception can be used if an implementation to a service or core is missing. Currently, it is only used internally.
+
+### AdventureWebuiEditorAPI : non-static
+_net.juligames.core.api.external.AdventureWebuiEditorAPI_
+
+This class is a bit more exciting than what we had above. This class allows you to interact with an [AdventureWebUI](https://github.com/KyoriPowered/adventure-webui). You can use this class to start and retrieve sessions and so display and change miniMessages. 
+If you want further information on the adventure-webui API then check out their wiki: [Editor-API Wiki](https://github.com/KyoriPowered/adventure-webui/wiki/Editor-API#web-api).
+
+Example:
+```java
+        final AdventureWebuiEditorAPI adventureWebuiEditorAPI
+                = new AdventureWebuiEditorAPI(); //default juligames production webui
+
+        //generate a link for a new empty session
+        String link = adventureWebuiEditorAPI.startSessionAndGenerateLink("/yourCommand {token}");
+        //give the link to the user now
+
+        //this would be executed in your "command execution" - to retrieve the session back
+        String[] args = new String[1]; // the "args"
+        CompletableFuture<String> stringCompletableFuture = adventureWebuiEditorAPI.retrieveSession(args[0]);
+        try {
+            String miniMessage = stringCompletableFuture.get();
+        } catch (InterruptedException | ExecutionException e) {
+            throw new RuntimeException(e);
+        }
+```
+This Example shows a way to use this API
