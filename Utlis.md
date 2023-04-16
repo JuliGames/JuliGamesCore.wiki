@@ -30,3 +30,17 @@ Example:
         
 ```
 Please note that this example just shows the syntax. You can use a different way to get hold of a `Message` object then using `findBestMessageForRecipient`!
+
+As we defined above this class is not a "static util", but I suggest using the static factory methods that are provided to avoid the pain we had in the example above. So let us do what we did in the example above but using the factory methods:
+
+Example:
+```java
+        final Audience audience = Audience.empty();
+        final MessageRepresentation messageRepresentation = MessageRepresentation.represent("helloworld.message", audience);
+
+        audience.showTitle(Title.title(messageRepresentation.asComponent(), Component.empty()));
+        audience.sendMessage(messageRepresentation);
+        audience.sendActionBar(messageRepresentation);
+        audience.sendPlayerListHeaderAndFooter(messageRepresentation, Component.empty());
+```
+As we see it is much easier to do so, but it is not as dynamic and versatile as the first option. If possible I would suggest using this static approach. We also need to keep in mind that this `MessageRepresentation` should not be used for just sending messages.
