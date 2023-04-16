@@ -163,3 +163,19 @@ final Duration duration = Duration.ofDays(2); //demo
 
 ```
 
+### EntryInterpretationUtil : static
+_net.juligames.core.api.misc.EntryInterpretationUtil_
+
+This class allows you to interpret or reverse Entries without the need to break them apart and build them back together manually.
+You can interpret/reverse single Entries, collections, or whole maps. All Maps / Collections returned by the methods in this class are always unmodifiable!
+
+Example:
+```java
+        Map<File, URL> fileURLMap = new HashMap<>();
+        Map<String, String> stringStringMap = EntryInterpretationUtil.reverseMap(fileURLMap, BuildInInterpreters.fileInterpreter(), BuildInInterpreters.urlInterpreter());
+        Map<File, URL> fileURLMap1 = EntryInterpretationUtil.interpretMap(stringStringMap, BuildInInterpreters.fileInterpreter(), BuildInInterpreters.urlInterpreter());
+        assert fileURLMap1.equals(fileURLMap);
+```
+```java
+Stream<Map.Entry<String, String>> entryStream = fileURLMap.entrySet().stream().map(fileURLEntry -> EntryInterpretationUtil.reverseEntry(fileURLEntry, BuildInInterpreters.fileInterpreter(), BuildInInterpreters.urlInterpreter()));
+```
